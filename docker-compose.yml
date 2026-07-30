@@ -1,0 +1,13 @@
+version: '3'
+
+services:
+    db:
+        image: mysql:8.0
+        container_name: db-go-tweets
+        ports:
+            - "3307:3306"
+        environment:
+            - MYSQL_ROOT_PASSWORD=superSecret
+            - MYSQL_DATABASE=go_tweets
+        volumes:
+            - ../db-go-tweets:/var/lib/mysql
